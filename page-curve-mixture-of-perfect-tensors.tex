@@ -1,0 +1,874 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,graphicx}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Page curve is a mixture of perfect tensors},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\langle#1\rangle}
+\newcommand{\fall}[2]{[#1]_{#2}}
+\newcommand{\sech}{\operatorname{sech}}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[The Page curve and perfect tensors]{The Page curve is a mixture of perfect tensors}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P42, 83C57; Secondary 33C05, 05A19, 81P45}
+\keywords{Page curve, random states, holographic entropy cone, perfect tensors, stabilizer states, monogamy of mutual information}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+Page's formula gives the average entanglement entropy of a subsystem of a random pure state. We show that these averages obey every inequality of holographic entanglement, for any number of parties of any dimensions, and so do the second R\'enyi entropies of the average purity. For parties made of equal sites we show more: the formula is exactly a mixture, with non-negative weights, of the entropy curves of perfect tensors on random sets of sites, which gives an explicit graph. So are the Gaussian and stabilizer averages and, for large sites, the R\'enyi curves of the average moments. For Gaussian states with $N$ particles in $V$ modes the inequalities can fail. Apart from the cases with no particles or no holes, they hold precisely when the number of particles and the number of holes are both at least a certain number, which for large $V$ is about $0.3396\,V$.
+\end{abstract}
+
+\date{26 December 2026}
+\maketitle
+\markboth{THE PAGE CURVE AND PERFECT TENSORS}{THE PAGE CURVE AND PERFECT TENSORS}
+
+\section{Introduction}\label{ntsec:1}
+\phantomsection\label{nt:q}Take $V$ sites of dimension $q$ in a pure state chosen uniformly at random, and a region $A$ of \phantomsection\label{nt:v}$v\le V/2$ of them. \phantomsection\label{nt:s}Page~\cite{Page93} conjectured, and~\cite{FK94,SR95,Sen96} proved, that the average entropy of the region is
+\begin{equation}\label{eq:page}
+\av{S_A}=s(v)=\sum_{k=q^{V-v}+1}^{q^V}\frac1k-\frac{q^v-1}{2q^{V-v}},\qquad s(V-v)=s(v).
+\end{equation}
+The graph of $s$ is the Page curve (Figure~\ref{fig:page}). It rises almost as fast as the size of the region, turns over at half the system and returns to zero; its distance from $\min(v,V-v)$ is exponentially small away from the middle (Figure~\ref{fig:deficit}). It is the model for the entropy of the radiation of an evaporating black hole, and reproducing it from gravity was the achievement of~\cite{Pen20,AEMM19}.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/page.pdf}
+\caption{Page's average for $8$ and $20$ qubits, against $\min(v,V-v)$.}\label{fig:page}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/deficit.pdf}
+\caption{The distance between the Page curve and $\min(v,V-v)$ is exponentially small away from the middle, and depends mainly on $v-V/2$.}\label{fig:deficit}
+\end{figure}
+
+In holographic theories the entropies of regions are areas of minimal surfaces~\cite{RT06}, and they satisfy inequalities which general quantum states violate. The first is the monogamy of mutual information~\cite{HHM13}; the full set, the holographic entropy cone~\cite{BNOSSW15}, is the set of entropy vectors obtained from minimal cuts in weighted graphs, and it is completely known only up to five regions~\cite{HC19}. Whether typical states obey these inequalities has been asked recently~\cite{GH26}. To leading order in a large local dimension the answer for random states is yes, since $s(v)$ tends to $\min(v,V-v)\ln q$, which is a perfect tensor, and more generally random tensor networks reproduce minimal cuts~\cite{HNQTWY16}. Czech and Shuai~\cite{CS22} related the cone of entropies averaged over choices of regions to stages of black hole evaporation. Numerical work on a few qubits found the tripartite information of random states to be mostly of the holographic sign~\cite{RR15,Rota16}. For an entropy which depends only on the size of the region there is in fact an exact answer. The cone of averaged holographic entropies was conjectured in~\cite{CS22} to be generated by flower graphs~\cite{CS22,FHC22}, and this was proved in~\cite{CSWZ24}: such a curve $s$ is holographic exactly when $s(v)/v$ is concave, with $s(1)\ge s(2)/2$ (Section~\ref{sec:exact}). So Page's curve is holographic if a concavity holds. We ask for more: an explicit graph, the same for every way of cutting the system into parties.
+
+We prove that it does, for a structural reason. A \emph{perfect tensor} on $2k$ sites is a state in which every set of at most $k$ sites is maximally entangled with the rest. Its entropies are the minimal cuts of a star with $2k$ unit legs. Choose the $2k$ sites at random among the $V$, and let $h_{2k}(v)$ be the average entropy, in units of the leg, of a region of $v$ sites.
+
+\begin{thm}\label{thm:main}
+For every integer $q\ge2$ and every $V\ge2$ there are positive numbers $w_1,\dots,w_{\lfloor V/2\rfloor}$ with
+\[
+s(v)=\sum_{k=1}^{\lfloor V/2\rfloor}w_k\,h_{2k}(v)\qquad(0\le v\le V),
+\]
+where $s$ is Page's average~\eqref{eq:page}. Consequently the average entropies of any disjoint regions of a random pure state satisfy every holographic entropy inequality.
+\end{thm}
+
+In words: at every finite size the Page curve is what one gets by choosing, at random, a set of sites to share one perfect tensor, with a random even size $2k$. No inequality has to be checked one at a time, and none of the unknown facets of the cone for six or more regions can be violated.
+
+The proof rests on the sign of one difference, equation~\eqref{eq:identity}, which holds for each exponential $e^{-td}$ separately and so can be applied to any mixture of them, including mixtures with alternating signs.
+
+That the inequalities hold does not depend on the sites being equal: we prove it for parties of arbitrary dimensions (Theorem~\ref{thm:dims}). The mixture statement holds also for the second R\'enyi entropies of the average purity, at every finite size (Theorem~\ref{thm:renyi}), for the R\'enyi entropies of the average moments of every order once the sites are large (Theorem~\ref{thm:higher}; orders three and four need exactly $q\ge3$ and $q\ge4$), for the average entropy of random fermionic Gaussian states (Theorem~\ref{thm:gauss}) and of random stabilizer states (Theorem~\ref{thm:stab}). It does not hold for every natural ensemble: for Gaussian states of one particle in four modes monogamy fails on average (Proposition~\ref{prop:fixed}). We find exactly when fixed particle number is compatible with holography (Theorem~\ref{thm:fill}): for large $V$, at fillings between $0.3396$ and $0.6604$. For random states with the same charge and no free-fermion restriction we conjecture that two particles are enough (Conjecture~\ref{conj:charge}). And it is a statement about averages: single states can and do violate the inequalities.
+
+The plan is as follows. Section~\ref{sec:stars} explains why such a mixture puts the entropies in the holographic cone, and Section~\ref{sec:exact} compares this with the exact test. Section~\ref{sec:inv} solves for the weights of an arbitrary entropy curve that depends only on the size of the region; the solution is a Newton interpolation formula. Section~\ref{sec:exp} evaluates it for increments of the form $e^{-td}$ and finds that the answer has a definite sign. Sections~\ref{sec:page}--\ref{sec:stab} apply this to the three ensembles, Section~\ref{sec:two} treats the second R\'enyi curve, and Section~\ref{sec:higher} the higher ones. Section~\ref{sec:fail} shows where it stops, and Section~\ref{sec:see} says what can be observed.
+
+\section{Perfect tensors on random sites}\label{sec:stars}\label{ntsec:2}
+\phantomsection\label{nt:V}Fix $V$ sites. \phantomsection\label{nt:h}For a random set $T$ of $2k$ sites and a region of $v$ sites, let $\chi$ be the number of sites of $T$ in the region. A star with a unit edge from a central vertex to each site of $T$ has a minimal cut of weight $\min(\chi,2k-\chi)$ separating the region from the rest (Figure~\ref{fig:star}). So
+\[
+h_{2k}(v)=\E\min(\chi,2k-\chi),\qquad P(\chi=m)=\binom vm\binom{V-v}{2k-m}\Big/\tbinom V{2k}.
+\]
+Figure~\ref{fig:perfect} shows these curves.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.82\linewidth]{fig/star.pdf}
+\caption{A star with $8$ unit legs, shared between three parties. To separate the blue party it is cheapest to cut its own $3$ legs.}\label{fig:star}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/perfect.pdf}
+\caption{The curves $h_{2k}$ for $V=12$. The last one, a perfect tensor on all sites, is $\min(v,V-v)$; the first is a random Bell pair.}\label{fig:perfect}
+\end{figure}
+
+\begin{prop}\label{prop:cone}
+Let $s=\sum_kw_kh_{2k}$ with all $w_k\ge0$, and suppose a pure state has entropies $S_A=s(|A|)$. Then for every division of the sites into parties $A_1,\dots,A_N$ and a purifier, the entropy vector $\big(s(|\bigcup_{i\in X}A_i|)\big)_X$ lies in the holographic entropy cone.
+\end{prop}
+\begin{proof}
+\phantomsection\label{nt:T}For a fixed set $T$ the numbers $\min(|T\cap A_X|,|T\setminus A_X|)$, with $A_X=\bigcup_{i\in X}A_i$, are the minimal cuts of the star on $T$ whose leaves are labelled by the parties that own them. The holographic cone is a convex cone~\cite{BNOSSW15}, and $s(|A_X|)$ is a non-negative combination of such cut vectors.
+\end{proof}
+
+So to prove that a curve $s$ is holographic for every division it suffices to find non-negative weights (Figure~\ref{fig:stack}). The condition is sufficient and not necessary.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/stack.pdf}
+\caption{The Page curve of $10$ qubits as a sum of five perfect tensor curves $w_kh_{2k}$.}\label{fig:stack}
+\end{figure}
+
+The table at the end of the paper lists the notation of the next sections.
+
+
+\section{The exact test, and what a mixture adds}\label{sec:exact}\label{ntsec:3}
+Let each of the $V$ sites be a party, so that the entropy vector of a pure state whose entropies depend only on size is the function $s$ on $\{0,\dots,V\}$. The holographic cone is invariant under permutations of the parties and convex, so the symmetric vectors in it are the averages of its elements. Czech and Shuai~\cite{CS22} conjectured the form of this cone of averages, see also~\cite{FHC22}, and Czech, Shuai, Wang and Zhang~\cite{CSWZ24} proved it with two infinite families of inequalities. In our notation:
+
+\begin{thm}[\cite{CS22,FHC22,CSWZ24}]\label{thm:exact}
+A function $s$ with $s(0)=0$ and $s(V-v)=s(v)$ lies in the holographic cone if and only if $s(1)\ge\frac12s(2)$ and, for $2\le p\le K$,
+\[
+\frac{2s(p)}p\ge\frac{s(p-1)}{p-1}+\frac{s(p+1)}{p+1}.
+\]
+The cone has $K$ extreme rays, the curves $f_l(v)=\frac{2v}V\,\big(V-\max(v,l)\big)$, $v\le K$, $l=1,\dots,K$, of symmetrised flower graphs.
+\end{thm}
+
+The curves $f_1$ and $f_K$ are multiples of $h_2$ and $h_{2K}$. The others need not be mixtures: for $V=6$,
+\[
+f_2=\big(\tfrac43,\tfrac83,3\big)=\tfrac52\,h_4-\tfrac13\,h_6 .
+\]
+So the mixtures of perfect tensors are a strictly smaller cone (Figure~\ref{fig:cones}). Every ensemble treated in Sections~\ref{sec:page}--\ref{sec:stab} lands in it.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.82\linewidth]{fig/cones.pdf}
+\caption{Six sites: curves seen through the ratios $s(2)/s(1)$ and $s(3)/s(1)$. The holographic triangle contains the triangle of mixtures. The random states of Sections~\ref{sec:page}--\ref{sec:stab} are inside the smaller one. The points labelled by a particle number are free fermions with that many particles, and both lie outside the two triangles.}\label{fig:cones}
+\end{figure}
+
+\section{The weights of a curve}\label{sec:inv}\label{ntsec:4}
+From now on $s$ is any function on $\{0,\dots,V\}$ with $s(0)=0$ and $s(V-v)=s(v)$, \phantomsection\label{nt:K}and $K=\lfloor V/2\rfloor$. Write $\fall an=a(a-1)\cdots(a-n+1)$ for falling and $(a)_j=a(a+1)\cdots(a+j-1)$ for rising factorials, \phantomsection\label{nt:pi}and let $C_i$ be the Catalan numbers. Put
+\[
+\pi_n(v)=\frac{\fall vn\,\fall{V-v}n}{\fall V{2n}},
+\]
+the probability that $n$ given sites lie in the region and $n$ other given sites do not.
+
+\begin{lem}\label{lem:match}
+$h_{2k}(v)=2k\sum_{i<k}C_i\,\pi_{i+1}(v)$.
+\end{lem}
+\begin{proof}
+Put the sites of $T$ on a circle in random order, and read a site in the region as an opening bracket and another site as a closing bracket. Matching brackets cyclically pairs exactly $\min(\chi,2k-\chi)$ of each (Figure~\ref{fig:matching}). A matched pair consists of an opening bracket, a balanced word of length $2i$ with $i<k$, and a closing bracket. There are $2k$ places to start and $C_i$ words, and each of the resulting patterns occurs with probability $\pi_{i+1}(v)$.
+\end{proof}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.45\linewidth]{fig/matching.pdf}
+\caption{Cyclic bracket matching: filled sites are in the region. Every one of the smaller group finds a partner along an arc.}\label{fig:matching}
+\end{figure}
+
+\phantomsection\label{nt:M}Let $M=V-1$ and $d_i=M-2i$, \phantomsection\label{nt:g}and record the increments of $s$ below the middle as a function $g$:
+\begin{equation}\label{eq:g}
+s(v+1)-s(v)=g(M-2v)\qquad(0\le v<K).
+\end{equation}
+Thus $g$ is evaluated only at $d_0>d_1>\dots>d_{K-1}\ge1$. \phantomsection\label{nt:L}For $0\le i\le m<K$ let $L_{m,i}$ be given, with $j=m-i$, by
+\[
+L_{m,m-j}=\frac{\binom Mm}{\binom{2m}m}\binom mj\frac{(M-2m)_j}{(M-m+1)_j}\qquad(0\le j\le m),
+\]
+all positive.
+
+\begin{thm}\label{thm:inv}
+\phantomsection\label{nt:w}We have $s=\sum_{k=1}^Kw_kh_{2k}$ with $w_k=(c_k-c_{k+1})/2k$, where $c_{K+1}=0$ and
+\begin{equation}\label{eq:c}
+c_{m+1}=V\sum_{i=0}^m(-1)^{m-i}L_{m,i}\,g(d_i).
+\end{equation}
+\end{thm}
+\begin{proof}
+The functions $\pi_n$, $1\le n\le K$, are symmetric under $v\to V-v$, vanish for $v<n$, and $\pi_n(n)\ne0$. So $s=\sum_{n\le K}b_n\pi_n$ for unique $b_n$. By Lemma~\ref{lem:match} the claim $s=\sum w_kh_{2k}$ means $b_n=C_{n-1}\sum_{k\ge n}2kw_k$, that is, $w_k=(c_k-c_{k+1})/2k$ with $c_n=b_n/C_{n-1}$. It remains to find $b_n$.
+
+A direct computation gives $\pi_n(v+1)-\pi_n(v)=n\,(M-2v)\,\pi^M_{n-1}(v)/V(M-2n+2)$, where $\pi^M_m$ is $\pi_m$ for $M$ sites. With $d=M-2v$, equation~\eqref{eq:g} becomes
+\[
+\frac{g(d)}d=\sum_{m=0}^{K-1}\frac{(m+1)\,b_{m+1}}{V(M-2m)}\,\pi^M_m(v),\qquad\pi^M_m(v)=\frac{\prod_{i<m}(d_i^2-d^2)}{4^m\fall M{2m}} .
+\]
+This is Newton's interpolation formula in the variable $z=d^2$ with nodes $z_i=d_i^2$. Hence, with $F(z_i)=g(d_i)/d_i$,
+\[
+\begin{split}
+\frac{(m+1)\,b_{m+1}}{V(M-2m)\,4^m\fall M{2m}}&=(-1)^mF[z_0,\dots,z_m]\\
+&=(-1)^m\sum_{i=0}^m\frac{F(z_i)}{\prod_{j\ne i,\,j\le m}(z_i-z_j)} .
+\end{split}
+\]
+Now $z_i-z_j=4(j-i)(M-i-j)$ and $(m+1)C_m=\binom{2m}m$. Simplifying the product gives~\eqref{eq:c}.
+\end{proof}
+
+\section{Exponential increments}\label{sec:exp}\label{ntsec:5}
+Since~\eqref{eq:c} is linear in $g$, \phantomsection\label{nt:r}we first take $g(d)=r^d$ with $0<r\le1$, \phantomsection\label{nt:phi}and write $y=r^2$ and $\varphi_m(r)=c_{m+1}/V$. Figures~\ref{fig:phi} and~\ref{fig:philim} show these functions.
+
+\begin{lem}\label{lem:phi}\leavevmode
+\begin{enumerate}
+\item For $0\le m<K$,
+\[\varphi_m=L_{m,m}\,r^{M-2m}\,{}_2F_1(-m,M-2m;M-m+1;y)>0.\]
+\item We have $\varphi_1-\varphi_0=L_{1,1}r^{M-2}(1-y)$, and for $1\le m\le K-2$
+\begin{equation}\label{eq:identity}
+\varphi_{m+1}-\varphi_m=L_{m+1,m+1}\,r^{M-2m-2}\,(1-y)^2\,{}_2F_1(1-m,M-2m;M-m;y).
+\end{equation}
+\item Hence, for $0<r<1$,
+\begin{equation}\label{eq:lower}
+\varphi_{m+1}-\varphi_m\ge L_{m+1,m+1}\,r^{M-2m-2}(1-y)^{m+1}>0 .
+\end{equation}
+\item $\varphi_{K-1}\le\frac{2r}{1+y}$ if $V$ is even, and $\varphi_{K-1}\le\big(\frac{2r}{1+y}\big)^2$ if $V$ is odd. For even $V$ also $\varphi_{K-1}\ge\frac{2r}{1+y}\big(1-\frac1V\big)$.
+\end{enumerate}
+\end{lem}
+The proof is in Appendix~\ref{app:phi}; it is Euler's integral and a comparison of coefficients.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/phi_curves.pdf}
+\caption{The functions $\varphi_m(e^{-t})$ for $V=12$. They increase with $m$ and stay below $\sech t$.}\label{fig:phi}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/phi_limits.pdf}
+\caption{$\varphi_m$ climbs to the bound of Lemma~\ref{lem:phi}(4) as $m$ approaches $K-1$: $\sech t$ for even $V$ and $\sech^2t$ for odd $V$.}\label{fig:philim}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.8\linewidth]{fig/differences.pdf}
+\caption{The differences $\varphi_{m+1}-\varphi_m$ for $V=40$ and $r=e^{-t}$, all positive, over forty orders of magnitude.}\label{fig:diff}
+\end{figure}
+
+The sign in~\eqref{eq:identity} (Figure~\ref{fig:diff}) is all that is needed. \phantomsection\label{nt:nu}Recall that $g$ is a Bernstein function if $g(d)=g(0)+\beta d+\int_{(0,1)}(1-r^d)\,\nu(dr)$ with $g(0),\beta\ge0$ and a positive measure $\nu$ for which the integral converges.
+
+\begin{thm}\label{thm:crit}
+If $g$ is a Bernstein function, then all the weights of $s$ are non-negative. The same holds if $g(d)=\alpha-\int r^d\,\nu(dr)$ with $\alpha\ge\int\frac{2r}{1+r^2}\,\nu(dr)$.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{thm:inv} we must show that $c_m$ is non-increasing and $c_K\ge0$. At $r=1$ the differences in Lemma~\ref{lem:phi}(2) vanish and $\varphi_0=1$, so $\varphi_m(1)=1$ for all $m$: constant increments give constant $c_m$. Differentiating in $r$ at $r=1$, the increments $g(d)=d$ give $c_1=VM$ and $c_m=0$ for $m\ge2$, the difference between $\varphi_1'(1)$ and $\varphi_0'(1)$ coming from the factor $1-y$ and the later ones vanishing because of $(1-y)^2$. Therefore, for a Bernstein function,
+\[
+\frac{c_{m+1}}V=g(0)+\beta\,\varphi_m'(1)+\int(1-\varphi_m(r))\,\nu(dr).
+\]
+The second term is non-increasing in $m$, and so is the third, by Lemma~\ref{lem:phi}(3); and $\varphi_m\le\varphi_m(1)=1$ since by (4) and (3) all $\varphi_m$ with $m<K$ are below $\varphi_{K-1}\le1$. So $c_m$ is non-increasing and non-negative. In the second case $c_{m+1}/V=\alpha-\int\varphi_m\,\nu$ is non-increasing by (3), and $c_K\ge0$ by (4).
+\end{proof}
+
+\section{Random states}\label{sec:page}\label{ntsec:6}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $r=1/q$, $y=r^2$ and $A=(q^2-1)/2q$. Write $H_n=\ln n+\gamma+\frac1{2n}-\varepsilon(n)$; by Binet's formula $\varepsilon$ is a decreasing function with $0\le\varepsilon(n)\le\frac1{12n^2}$. Taking the difference of~\eqref{eq:page} at $v+1$ and $v$ with $a=q^{V-v-1}$, so that $a^2=q^{V+d-1}$, we find
+\[
+g(d)=\ln q-A\,r^d+R_d,\qquad R_d=\varepsilon(a)-\varepsilon(qa),\qquad0\le R_d\le\frac{q^{1-V}r^d}{12}.
+\]
+By~\eqref{eq:c}, $c_{m+1}/V=\ln q-A\varphi_m(r)+\rho_m$, where $\rho_m$ is the contribution of $R$, and by the bound on $R_d$ and Lemma~\ref{lem:phi}(1) with $y$ replaced by $-y$,
+\[
+|\rho_m|\le\frac{q^{1-V}}{12}\sum_iL_{m,i}r^{d_i}\le\frac{q^{1-V}}{12}L_{m,m}r^{d_m}(1+y)^m.
+\]
+
+\emph{Monotonicity.} Let $0\le m\le K-2$. Then $L_{m,m}/L_{m+1,m+1}=2(2m+1)/(M-m)\le4$ and $r^{d_m}=r^{d_{m+1}}y$. Since $A=q(1-y)/2$, equation~\eqref{eq:lower} gives $A(\varphi_{m+1}-\varphi_m)\ge\frac q2L_{m+1,m+1}r^{d_{m+1}}(1-y)^{m+2}$, while
+\[
+|\rho_m|+|\rho_{m+1}|\le\frac{q^{1-V}}{12}L_{m+1,m+1}r^{d_{m+1}}(1+y)^m(1+5y).
+\]
+The ratio of the second bound to the first is at most
+\[
+\frac{q^{-V}(1+5y)}{6(1-y)^2}\Big(\frac{1+y}{1-y}\Big)^m\le\frac23\,2^{-V}\Big(\frac53\Big)^{V/2-2}<1,
+\]
+using $y\le\frac14$ and $m\le V/2-2$. Hence $c_{m+1}>c_{m+2}$.
+
+\emph{The last coefficient.} By Lemma~\ref{lem:phi}(4), $A\varphi_{K-1}\le A\cdot\frac{2r}{1+y}=\frac{1-y}{1+y}$. Since $L_{K-1,K-1}<4$, $d_{K-1}\ge1$ and $1+y\le\frac54$,
+\[
+\frac{c_K}V\ge\ln q-\frac{1-y}{1+y}-\frac{q^{-V}}3\Big(\frac54\Big)^{K-1}\ge\ln2-\frac35-\frac1{12}>0 .
+\]
+Theorem~\ref{thm:inv} and Proposition~\ref{prop:cone} finish the proof.
+\end{proof}
+
+The computation shows how much room there is: the remainder is at most one part in a hundred of the main term for qubits, and falls exponentially with $V$ (Figure~\ref{fig:margin}). Figures~\ref{fig:wpage}, \ref{fig:wq} and~\ref{fig:heat} show the weights. Most of the weight sits on large perfect tensors, on $2k$ close to $V$; the weight of the Bell pairs, $k=1$, is exponentially small.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/margin.pdf}
+\caption{The largest ratio, over $m$, of the change of $\rho_m$ to the change of the main term.}\label{fig:margin}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/weights_page.pdf}
+\caption{The weights of the Page curve for qubits.}\label{fig:wpage}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/weights_q.pdf}
+\caption{Weights for $24$ sites of local dimension $q$. For large $q$ everything concentrates on the largest perfect tensor.}\label{fig:wq}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.82\linewidth]{fig/heat.pdf}
+\caption{$\log_{10}w_k$ for qubits, $V\le60$. All weights are positive.}\label{fig:heat}
+\end{figure}
+
+\FloatBarrier
+\section{The second R\'enyi curve}\label{sec:two}
+\phantomsection\label{nt:t}Put $t=\ln q$. For $V$ sites of dimension $q$ the logarithm of the average purity of $v$ sites is
+\phantomsection\label{nt:sq}\[
+s_2(v)=\ln\frac{q^V+1}{q^v+q^{V-v}}=\ln\cosh\frac{Vt}2-\ln\cosh\Big(\big(v-\tfrac V2\big)t\Big).
+\]
+The right side makes sense for every real $t>0$. For small $t$ it is close to $t^2v(V-v)/2$, which is the curve of Bell pairs between every two sites, and for large $t$ it is close to $t\min(v,V-v)$, which is one perfect tensor. Every curve in between is a mixture.
+
+\begin{thm}\label{thm:renyi}
+For every $V\ge2$ and every real $t>0$ there are positive numbers $w_1,\dots,w_{\lfloor V/2\rfloor}$ with $s_2=\sum_kw_kh_{2k}$.
+\end{thm}
+
+So the second R\'enyi entropies of the average purity of equal sites are more than holographic (Corollary~\ref{cor:renyi}): they are those of one explicit random graph. The increments of $s_2$ are series of exponentials whose coefficients alternate in sign, so Theorem~\ref{thm:crit} does not apply. The proof rests on two facts about alternating sums. \phantomsection\label{nt:alpha}For $n\ge0$ and $t>0$ let
+\[
+\sigma_n(t)=\sum_{j\ge1}\frac{(-1)^{j+1}}j\,\frac{\tanh^3jt}{\cosh^njt},\qquad
+\tau_n(t)=\sum_{j\ge1}\frac{(-1)^{j+1}}j\,\frac{\tanh jt}{\cosh^njt}.
+\]
+\phantomsection\label{nt:kappa}For $n>0$ and real $\omega$ let $\kappa_n(\omega)=\int_{\mathbb R}\cosh^{-n}u\cos\omega u\,du$. By~\cite[5.12.7]{DLMF},
+\[
+\kappa_n(\omega)=\frac{2^{n-1}}{\Gamma(n)}\Big|\Gamma\Big(\frac{n+i\omega}2\Big)\Big|^2>0,\qquad\text{hence}\qquad\kappa_{n+2}(\omega)=\frac{n^2+\omega^2}{n(n+1)}\,\kappa_n(\omega).
+\]
+\phantomsection\label{nt:Phi}Let $\Phi_n(\omega)=\int_{\mathbb R}u^{-1}\tanh u\,\cosh^{-n}u\cos\omega u\,du$. Differentiating in $\omega$ and integrating by parts gives $\Phi_n'(\omega)=-\omega\kappa_n(\omega)/n$, and $\Phi_n$ vanishes at infinity, so
+\begin{equation}\label{eq:Phi}
+\Phi_n(\omega)=\frac1n\int_\omega^\infty x\,\kappa_n(x)\,dx>0\qquad(\omega\ge0).
+\end{equation}
+\phantomsection\label{nt:om}Finally, for an even smooth function $f$ which decays exponentially together with its Fourier transform $\hat f(\omega)=\int f(u)\cos\omega u\,du$, the summation formula of Poisson at the odd frequencies $\omega_k=(2k+1)\pi/t$ reads
+\begin{equation}\label{eq:poisson}
+f(0)-2\sum_{j\ge1}(-1)^{j+1}f(jt)=\frac2t\sum_{k\ge0}\hat f(\omega_k).
+\end{equation}
+
+\begin{lem}\label{lem:beta}
+$\tau_n(t)<t/2$ for all $n\ge0$ and $t>0$.
+\end{lem}
+\begin{proof}
+Let $n>0$ and apply~\eqref{eq:poisson} to $f(u)=u^{-1}\tanh u\cosh^{-n}u$. Then $f(0)=1$, $f(jt)$ is $1/t$ times the term $j^{-1}\tanh jt\cosh^{-n}jt$, and $\hat f=\Phi_n$. So $\tau_n(t)=t/2-\sum_{k\ge0}\Phi_n(\omega_k)$. As $n\to0$ the left side converges to $\tau_0(t)$, and each $\Phi_n(\omega)$ to $\int_\omega^\infty\pi\,dx/\sinh(\pi x/2)>0$, because $x\kappa_n(x)/n\to\pi/\sinh(\pi x/2)$. So $\tau_0(t)<t/2$ too.
+\end{proof}
+
+\begin{lem}\label{lem:alpha}
+$\sigma_n(t)>0$ for all integers $n\ge0$ and all $t>0$.
+\end{lem}
+\begin{proof}
+\emph{Monotone terms.} The logarithmic derivative of $\tanh^3u\cosh^{-n}u$ is $\tanh u\,(3\sinh^{-2}u-n)$. So if $n\sinh^2t\ge3$ the terms of $\sigma_n(t)$ decrease in absolute value to zero, and the sum is positive.
+
+\emph{Fourier side.} Let $n>0$ and apply~\eqref{eq:poisson} to $f(u)=u^{-1}\tanh^3u\cosh^{-n}u$, for which $f(0)=0$. This gives $\sigma_n(t)=-\sum_{k\ge0}\hat f(\omega_k)$. Since $\tanh^2u=1-\cosh^{-2}u$ we have $\hat f=\Phi_n-\Phi_{n+2}$, and by~\eqref{eq:Phi} and the recursion for $\kappa_n$,
+\[
+\hat f(\omega)=\frac1{n(n+1)(n+2)}\int_\omega^\infty x\,\kappa_n(x)\,\big(3n+2-x^2\big)\,dx .
+\]
+This is negative when $\omega^2\ge3n+2$. Hence $\sigma_n(t)>0$ if $(3n+2)t^2\le\pi^2$. For $n=0$ and $2t^2<\pi^2$ every $-\hat f(\omega_k)$ has a positive limit as $n\to0$, so $\sigma_0(t)>0$.
+
+\emph{The two cases cover everything when $\sinh^2t<3$.} Then $t^2<(\pi^2-6)/2$. If $(3n+2)t^2>\pi^2$, then $n>(\pi^2-2t^2)/3t^2$, and since $\sinh^2t\ge t^2(1+t^2/3)$,
+\[
+n\sinh^2t>\frac{(\pi^2-2t^2)(1+t^2/3)}3\ge\frac{\pi^2}3>3 .
+\]
+
+\emph{Large $t$.} If $\sinh^2t\ge3$, every $n\ge1$ has monotone terms. For $n=0$ note that $\tanh^2t\ge\frac34$, and that the numbers $(1-\tanh^3jt)/j$ decrease. Hence $\sigma_0(t)=\ln2-\sum_j(-1)^{j+1}(1-\tanh^3jt)/j\ge\ln2-(1-\tanh^3t)>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:renyi}]
+In the notation of~\eqref{eq:g}, $g(d)=\ln\cosh\frac{(d+1)t}2-\ln\cosh\frac{(d-1)t}2$. With $r=e^{-t}$ this is $t+\ln(1+r^{d+1})-\ln(1+r^{d-1})$, so for $d\ge1$
+\[
+g(d)=t-\sum_{j\ge1}\frac{(-1)^{j+1}}j\,\big(r^{-j}-r^j\big)\,r^{jd}.
+\]
+The weights depend linearly on $g$, a constant $g=1$ gives $c_{m+1}=V$, and $g(d)=r^d$ gives $c_{m+1}=V\varphi_m(r)$. Hence
+\begin{equation}\label{eq:cm2}
+\frac{c_{m+1}}V=t-\sum_{j\ge1}\frac{(-1)^{j+1}}j\,\big(r^{-j}-r^j\big)\,\varphi_m(r^j).
+\end{equation}
+\phantomsection\label{nt:G}Write $G_{a,c}(x)={}_2F_1(\frac a2,\frac{a+1}2;c;x)$, a power series with positive coefficients when $a,c>0$. The hypergeometric functions in Lemma~\ref{lem:phi} are well poised, and the quadratic transformation~\cite[15.8.15]{DLMF} turns each of them into such a series: with $b=M-2m$, $y=r^2=e^{-2u}$, and hence $4y/(1+y)^2=\cosh^{-2}u$,
+\begin{gather*}
+\varphi_m(r)=L_{m,m}\,(2\cosh u)^{-b}\,G_{b,b+m+1}(\cosh^{-2}u),\\
+\varphi_{m+1}(r)-\varphi_m(r)=L_{m+1,m+1}\,r^{b-2}(1-y)^2(1+y)^{-b}\,G_{b,b+m}(\cosh^{-2}u).
+\end{gather*}
+
+\emph{All weights but the last.} Let $0\le m\le\lfloor V/2\rfloor-2$, and put $e=b-3=V-4-2m\ge0$. Here $u=jt$, and $(r^{-j}-r^j)$ times the last display is $L_{m+1,m+1}(2\cosh jt)^{-e}\tanh^3jt\;G_{b,b+m}(\cosh^{-2}jt)$. Expanding $G_{b,b+m}(x)=\sum_l\gamma_lx^l$ with $\gamma_l>0$,
+\[
+\frac{c_{m+1}-c_{m+2}}V=L_{m+1,m+1}\,2^{-e}\sum_{l\ge0}\gamma_l\,\sigma_{e+2l}(t),
+\]
+which is positive by Lemma~\ref{lem:alpha}.
+
+\emph{The last weight.} Let $m=\lfloor V/2\rfloor-1$, so that $b$ is $1$ or $2$, and write $G=G_{b,b+m+1}$. It is finite at $1$, and $\varphi_m(1)=1$ means $L_{m,m}2^{-b}G(1)=1$. So $(r^{-j}-r^j)\,\varphi_m(r^j)=2\tanh jt\,\cosh^{1-b}jt\;G(\cosh^{-2}jt)/G(1)$. With $G(x)=\sum_l\gamma_lx^l$ now denoting this series,~\eqref{eq:cm2} becomes
+\[
+\frac{c_{m+1}}V=t-\frac2{G(1)}\sum_{l\ge0}\gamma_l\,\tau_{b-1+2l}(t)>t-\frac2{G(1)}\sum_{l\ge0}\gamma_l\,\frac t2=0
+\]
+by Lemma~\ref{lem:beta}.
+\end{proof}
+
+\section{Higher R\'enyi curves}\label{sec:higher}
+\phantomsection\label{nt:sn}For $n\ge2$ let $\rho_v$ be the reduced state of $v$ sites and put $s_n(v)=-\frac1{n-1}\ln\av{\mathrm{Tr}\,\rho_v^n}$.
+
+\begin{thm}\label{thm:higher}
+\phantomsection\label{nt:qz}For every $n\ge2$ there is a number $q_0(n)$ such that for all $q\ge q_0(n)$ and all $V\ge2$ the curve $s_n$ is a mixture $\sum_kw_kh_{2k}$ with positive weights. For $n=2,3,4$ one may take $q_0=2,3,4$, and these values cannot be lowered: for $q=2$ the third curve has $w_6<0$ at $V=12$, and for $q=3$ the fourth has $w_{19}<0$ at $V=38$.
+\end{thm}
+
+The case $n=2$ is Theorem~\ref{thm:renyi}. For $V=12$ and $q=2$ the average of $\mathrm{Tr}\,\rho_v^3$ is $(a^2+3ab+b^2+1)/((ab+1)(ab+2))$ with $a=2^v$ and $b=2^{V-v}$, and solving for the weights of its curve gives $w_6=-0.00100$. The same computation at order four, $q=3$ and $V=38$ gives $w_{19}=-6.3\cdot10^{-5}$. The rest of this section proves the positive statements.
+
+\emph{The moments.} The average of $(|\psi\rangle\langle\psi|)^{\otimes n}$ is the projector on the symmetric subspace divided by its dimension. \phantomsection\label{nt:ab}With $a=q^v$, $b=q^{V-v}$ and $D=q^V$ this gives
+\[
+\av{\mathrm{Tr}\,\rho_v^n}=\frac1{D(D+1)\cdots(D+n-1)}\sum_{\theta\in S_n}a^{\#(\eta\theta)}\,b^{\#\theta},
+\]
+\phantomsection\label{nt:Nar}where $\theta$ runs over the symmetric group $S_n$, $\#$ counts cycles and $\eta$ is the cycle $(1\,2\cdots n)$. The number $\#\theta+\#(\eta\theta)$ is at most $n+1$ and differs from it by an even number, and among the permutations which attain $n+1$ those with $k$ cycles are counted by the Narayana number $N_{n,k}=\frac1n\binom nk\binom n{k-1}$~\cite{Bia97}. \phantomsection\label{nt:y}Hence with $x=v-V/2$ and $y=a/b=e^{2xt}$ the sum is $D^{(n+1)/2}y^{-(n-1)/2}P(y)$, where $P$ is a polynomial of degree $n-1$ with leading coefficient one which differs from
+\[
+\sum_{k=1}^nN_{n,k}\,y^{k-1}
+\]
+by terms of order $1/D$. It is palindromic, because the two sides of a pure state have the same spectrum.
+
+\emph{The roots.} By~\cite[18.5.8]{DLMF}, $\sum_kN_{n,k}y^{k-1}=\frac1n(1-y)^{n-1}P^{(1,1)}_{n-1}\big(\frac{1+y}{1-y}\big)$, where $P^{(1,1)}_{n-1}$ is a Jacobi polynomial. Its zeros are simple and lie in $(-1,1)$, so the zeros of the sum are simple and negative. \phantomsection\label{nt:u}Since $D\ge q^2$, for large $q$ the polynomial $P$ therefore has $n-1$ zeros $-u_1,\dots,-u_{n-1}$ with $0<u_i\le U$, where $U$ depends on $n$ only, and the $u_i$ come in pairs $u,1/u$. \phantomsection\label{nt:lam}Because $s_n(0)=0$ and $\sum_i\lambda_i$ is even, where $\lambda_i(x)=\ln(e^{xt}+u_ie^{-xt})$,
+\[
+s_n(v)=\frac1{n-1}\sum_i\big(\lambda_i(V/2)-\lambda_i(x)\big).
+\]
+So the increments~\eqref{eq:g} are, with $r=e^{-t}$ and $d\ge1$,
+\[
+g(d)=t+\frac1{n-1}\sum_i\big(\ln(1+u_ir^{d+1})-\ln(1+u_ir^{d-1})\big).
+\]
+
+\emph{The weights.} \phantomsection\label{nt:Pj}Replace $u_i$ by $zu_i$ and put $P_j=\frac1{n-1}\sum_iu_i^j$. For small $|z|$ the logarithms can be expanded,
+\[
+g(d)=t-\sum_{j\ge1}\frac{(-1)^{j+1}}j\,z^jP_j\,\big(r^{-j}-r^j\big)\,r^{jd},
+\]
+and the steps of the proof of Theorem~\ref{thm:renyi} go through with an extra factor $z^jP_j$ in the $j$-th term. The increments are analytic in $z$ near $[0,1]$ for all positive $u_i$, so the formulas hold at $z=1$ if each series is read as its analytic continuation. \phantomsection\label{nt:sbar}For $\nu\ge1$ let
+\[
+\bar\sigma_\nu=\sum_{j\ge1}\frac{(-1)^{j+1}}j\,P_j\,\frac{\tanh^3jt}{\cosh^\nu jt},\qquad
+\bar\tau_\nu=\sum_{j\ge1}\frac{(-1)^{j+1}}j\,P_j\,\frac{\tanh jt}{\cosh^\nu jt},
+\]
+\phantomsection\label{nt:ell}and for $\nu=0$, with $\ell=\frac1{n-1}\sum_i\ln(1+u_i)$,
+\begin{gather*}
+\bar\sigma_0=\ell-\sum_{j\ge1}\frac{(-1)^{j+1}}j\,P_j\,(1-\tanh^3jt),\\
+\bar\tau_0=\ell-\sum_{j\ge1}\frac{(-1)^{j+1}}j\,P_j\,(1-\tanh jt).
+\end{gather*}
+Then the weights are given by the formulas in the proof of Theorem~\ref{thm:renyi} with $\bar\sigma_\nu$ and $\bar\tau_\nu$ in place of $\sigma_n$ and $\tau_n$. It is therefore enough that $\bar\sigma_\nu>0$ and $\bar\tau_\nu<t/2$ for all $\nu\ge0$.
+
+\emph{Large dimension.} Let $q$ be large, and note that $P_{j+1}\le UP_j$. For $\nu\ge1$ the ratio of consecutive terms of $\bar\sigma_\nu$ or $\bar\tau_\nu$ is at most $U\big(\tanh(j+1)t/\tanh jt\big)^3\cosh jt/\cosh(j+1)t$, which tends to zero as $q\to\infty$, uniformly in $j$ and $V$. So the terms decrease, $\bar\sigma_\nu>0$, and $\bar\tau_\nu\le P_1/\cosh t$, which tends to zero. The terms of the series in $\bar\sigma_0$ and $\bar\tau_0$ decrease too, since $1-\tanh jt$ shrinks by a factor of order $q^{-2}$ from one $j$ to the next. Hence $\bar\sigma_0\ge\ell-P_1(1-\tanh^3t)$ and $\bar\tau_0\le\ell$. Here $\ell\ge\ln2$, because the $u_i$ come in pairs and $(1+u)(1+1/u)\ge4$, while $1-\tanh^3t\to0$. And $\ell\le\ln(1+U)<t/2$ if $q>(1+U)^2$. This proves the first statement.
+
+\emph{Order three.} \phantomsection\label{nt:bet}Now $P(y)=y^2+2\beta y+1$ with $\beta=\frac{3+q^{-V}}2$. So $u_1u_2=1$, $u_1+u_2=2\beta$, $P_j=T_j(\beta)$ is a Chebyshev polynomial, $P_1=\beta$ and $\ell=\frac12\ln(2+2\beta)$. Let $q\ge3$. For $V\le3$ there is only one weight, and it is positive because $s_3(1)>0$. For $V\ge4$ we have $\frac32<\beta\le\frac32+\frac1{162}$, and the larger $u_i$ is below $\frac{11}4$. As $\tanh t\ge\frac45$, the quotient $\tanh(j+1)t/\tanh jt$ is at most $\frac{50}{41}$ for $j=1$ and $\frac{41}{40}$ for $j\ge2$, while $\cosh jt/\cosh(j+1)t\le(1+q^{-2j})/q$. With $P_{j+1}\le\frac{11}4P_j$ and the factor $j/(j+1)$, the ratio of consecutive terms of $\bar\sigma_\nu$ and $\bar\tau_\nu$, $\nu\ge1$, is below one. So $\bar\sigma_\nu>0$ and $\bar\tau_\nu\le\beta\tanh t/\cosh^\nu t$. \phantomsection\label{nt:dj}The numbers $\delta_j=P_j(1-\tanh jt)/j$ and $P_j(1-\tanh^3jt)/j$ decrease as well, their ratios being below $\frac12$. Hence $\bar\sigma_0\ge\ell-\beta(1-\tanh^3t)\ge\frac12\ln5-\frac{61}{125}\beta>0$.
+
+It remains to bound $\bar\tau_\nu$. For $\nu\ge1$ and $q\ge4$, $\beta\tanh t/\cosh t\le(\frac32+\frac1{162})\frac{120}{289}<\ln2\le t/2$. For $\nu\ge2$ and $q=3$, $\beta\tanh t/\cosh^2t<\frac{14}9\cdot\frac45\cdot\frac9{25}<\frac12\ln3$. The case $\nu=1$, $q=3$ occurs for odd $V\ge5$, where $\beta\le\frac32+\frac1{486}$; five terms of the alternating series, with $\beta$ at the unfavourable end of its range in each, give $\bar\tau_1<0.527<\frac12\ln3$. For $\nu=0$ and $q\ge6$, $\bar\tau_0\le\ell<\frac12\ln6$. For $q=4$ and $q=5$, $\bar\tau_0\le\ell-\delta_1+\delta_2$, which is below $0.643$ and $0.696$, against $t/2=0.693$ and $0.804$. For $q=3$, $\bar\tau_0\le\ell-\delta_1+\delta_2-\delta_3+\delta_4<0.544<\frac12\ln3$. This proves the theorem. \qed
+
+\emph{Order four.} Now the average is $(a^3+6a^2b+6ab^2+b^3+5a+5b)/((ab+1)(ab+2)(ab+3))$. So $P(y)=(y+1)(y^2+2\beta y+1)$ with $\beta=\frac52(1+q^{-V})$, the $u_i$ are $1,u,1/u$ with $u=\beta+\sqrt{\beta^2-1}$, $P_j=\frac13(1+2T_j(\beta))$, $\ell=\frac13\ln(4+4\beta)$ and $P_{j+1}\le uP_j$. Let $q\ge4$. For $V\le3$ there is one weight, positive because $s_4(1)>0$. For $V\ge4$ we have $\frac52<\beta\le\frac52+\frac5{512}$ and $u<\frac{29}6$.
+
+Take first $\nu\ge2$. The ratio of consecutive terms of $\bar\sigma_\nu$ and $\bar\tau_\nu$ is at most $\frac{29}6(\frac{17}{15})^3(\frac{17}{64})^2<1$. So $\bar\sigma_\nu>0$ and $\bar\tau_\nu\le P_1\tanh t/\cosh^2t<\ln2\le t/2$. For $\nu=0$ the terms $\delta_j$ and $P_j(1-\tanh^3jt)/j$ decrease as before. Hence $\bar\sigma_0\ge\ell-P_1(1-\tanh^3t)>0.25$. Moreover $\bar\tau_0\le\ell-\delta_1+\delta_2$, which is below $0.677<\ln2$ for $q=4$ and below $0.742<\frac12\ln5$ for $q=5$, while $\bar\tau_0\le\ell<\frac12\ln6$ for $q\ge6$.
+
+It remains to treat $\nu=1$. For $q\ge5$ the terms still decrease, since $u<q$ and each ratio carries the factor $j/(j+1)$, and $\bar\tau_1\le P_1\tanh t/\cosh t<0.72<\frac12\ln5$. For $q=4$ the root $u$ exceeds $q$ and the series of $\bar\sigma_1$ and $\bar\tau_1$ diverge. \phantomsection\label{nt:Q}Let $\iota=3$ for the first and $\iota=1$ for the second, and $Q(\xi)=1-(1-\xi)^\iota(1+\xi)^{-\iota-1}$. Then $\tanh^\iota jt/\cosh jt=2q^{-j}\big(1-Q(q^{-2j})\big)$, so that
+\[
+\bar\sigma_1\ \text{or}\ \bar\tau_1=\frac23\sum_i\ln\Big(1+\frac{u_i}q\Big)-\sum_{j\ge1}(-1)^{j+1}\varepsilon_j,\qquad\varepsilon_j=\frac2jP_j\,q^{-j}Q(q^{-2j}).
+\]
+The function $Q$ is increasing and concave on $[0,1)$ with $Q(0)=0$ and $Q'(0)=2\iota+1$. So $Q(\xi)\le(2\iota+1)\xi$, and $Q(\xi)\ge16\,\xi\,Q(\frac1{16})$ for $\xi\le\frac1{16}$. Hence $\varepsilon_{j+1}/\varepsilon_j\le\frac u{64}\cdot\frac{2\iota+1}{16\,Q(1/16)}<\frac1{10}$. The series of the $\varepsilon_j$ therefore lies between $\varepsilon_1-\varepsilon_2$ and $\varepsilon_1$. This gives $\bar\sigma_1>0.35$ and $\bar\tau_1<0.546<\ln2$, and the theorem is proved for $n=4$. \qed
+
+\emph{Larger orders.} \phantomsection\label{nt:zeta}Let $V\to\infty$. The $u_i$ tend to minus the zeros of the Narayana polynomial, and $w_{K-j}$ tends to a positive multiple of $\bar\sigma_\nu$ with $\nu=V-2K+2j-2$. Define $\zeta_k$ by $\sum_k\zeta_kz^k=2^\nu(1-z)^3(1+z)^{-\nu-3}$. Then
+\[
+\bar\sigma_\nu=\sum_{k\ge0}\zeta_k\,\frac1{n-1}\sum_i\ln\big(1+u_iq^{-\nu-2k}\big),
+\]
+which converges for every $q\ge2$ and needs no continuation. A negative value means negative weights at all large $V$; there is a similar test with $\bar\tau_\nu$ and $t/2$. Evaluated to 80 digits, the test fails at $q=2$ for $n=3$, at $q=2,3$ for $n=4,5,6$, at $q=2,3,4$ for $n=7,\dots,10$, and at $q=2,3$ for $n=15,20,30,45,70$. The mean of $\ln(1+u_i)$ is $\frac{\ln C_n}{n-1}$, with $C_n$ the Catalan number, so it stays below $\ln4$. These statements are numerical. Direct inversion also finds no negative weight for $q=4$ and $n=5,6$ up to $V=150$.
+
+\emph{The largest eigenvalue.} At leading order in the dimension the largest eigenvalue of $\rho_v$ is $(a^{-1/2}+b^{-1/2})^2$~\cite{Nec07}. The curve $-2\ln(a^{-1/2}+b^{-1/2})$, shifted to vanish at $v=0$, is $2\ln\big(\cosh\frac{Vt}4\big/\cosh\frac{(2v-V)t}4\big)$. That is twice the curve of Theorem~\ref{thm:renyi} at $t/2$. So this leading form of the min-entropy is a mixture for every $q\ge2$.
+
+\section{Parties of arbitrary dimension}\label{sec:dims}\label{ntsec:7}
+The holographic inequalities do not need equal sites. \phantomsection\label{nt:D}Let the parties $1,\dots,n$ have any dimensions $d_i\ge2$, let $D=\prod_id_i$, and let $|\psi\rangle$ be a uniformly random pure state. For a set $R$ of parties of total dimension $a=\prod_{i\in R}d_i\le\sqrt D$, Page's formula reads $S(R)=H_D-H_{D/a}-\frac{a(a-1)}{2D}$, where \phantomsection\label{nt:H}$H_z=\psi(z+1)+\gamma$, and $S(R)$ equals the entropy of the complement.
+
+The entropy of $R$ here depends on $R$ through one additive quantity, the logarithm of its dimension. For such functions the exact test of Theorem~\ref{thm:exact} has a continuous form.
+
+\begin{prop}\label{prop:weighted}
+\phantomsection\label{nt:x}Let the parties have weights $x_i>0$ with $\sum_ix_i=L$, put $x_R=\sum_{i\in R}x_i$, and let $S(R)=F(\min(x_R,L-x_R))$, where $F$ is three times continuously differentiable on $[0,L/2]$ and $F(0)=0$. Suppose that $u(x)=F(x)/x$ is non-increasing and concave on $(0,L/2]$ and that $F'(L/2)\ge0$. Then $S$ satisfies every holographic entropy inequality.
+\end{prop}
+\begin{proof}
+Define, \phantomsection\label{nt:fl}for $0\le l\le L/2$, $f_l(x)=x(L-\max(x,l))$. Then
+\[
+u(x)=\int_{[0,L/2]}\big(L-\max(x,l)\big)\,d\mu(l),\qquad0<x\le L/2,
+\]
+where $\mu$ has the mass $-u'(0)$ at $0$, the density $-u''$ inside, and the mass $2F'(L/2)/L$ at $L/2$. All three are non-negative. Both sides have the derivative $u'(x)$, and they agree at $L/2$ because the total mass of $\mu$ is $-u'(L/2)+2F'(L/2)/L=2u(L/2)/L$. Hence $F=\int f_l\,d\mu(l)$, and it is enough to treat one $f_l$. Cut the parties into small equal pieces, $n_i$ of them in party $i$ with $\varepsilon n_i\to x_i$, and let $V=\sum_in_i$. The symmetrised flower graph of Theorem~\ref{thm:exact} on $V$ pieces, with petals of size $m\approx l/\varepsilon$ and weights multiplied by $V\varepsilon^2/2$, gives $v\le V/2$ pieces the entropy $\varepsilon v\,\big(\varepsilon V-\max(\varepsilon v,\varepsilon m)\big)$. Grouping the pieces into parties keeps a vector in the holographic cone, and as $\varepsilon\to0$ it tends to $f_l(\min(x_R,L-x_R))$. The cone is closed and convex.
+\end{proof}
+
+\begin{thm}\label{thm:dims}
+For every $n$ and all dimensions $d_i$, the average entropies of random states satisfy every holographic entropy inequality.
+\end{thm}
+
+The proof does not use weights. It shows that $F(x)/x$ is concave and applies Proposition~\ref{prop:weighted}.
+
+\begin{proof}
+Put $L=\ln D$ and, for $x\ge0$, $a=e^x$, $z=D/a$ and $F(x)=H_D-H_z-\frac{a(a-1)}{2D}$, so that $S(R)=F(x_R)$ for $x_R=\sum_{i\in R}\ln d_i\le L/2$. Note that $F(0)=0$.
+
+\emph{Two elementary bounds.} Let $g(t)=\frac t2\coth\frac t2=1+\sum_{m\ge1}\frac{2t^2}{t^2+c_m^2}$ with $c_m=2\pi m$. Then $tg'(t)=\sum_m\frac{4t^2c_m^2}{(t^2+c_m^2)^2}$, which gives for $t\ge0$
+\begin{gather*}
+tg'(t)\le\sum_m\frac{4t^2}{c_m^2}=\frac{t^2}6,\\
+(tg'(t))'=\sum_m\frac{8tc_m^2(c_m^2-t^2)}{(t^2+c_m^2)^3}\le\sum_m\frac{8t}{c_m^2}=\frac t3 .
+\end{gather*}
+
+\emph{Derivatives.} With $\beta(t)=\frac t{e^t-1}=g(t)-\frac t2$ we have $\psi'(z+1)=\int_0^\infty\beta e^{-zt}dt$, and the higher derivatives bring down powers of $-t$. Differentiating, $F'(x)=z\psi'(z+1)-\frac{a^2}D+\frac a{2D}$, and after integrations by parts
+\begin{align*}
+F''(x)&=z\int_0^\infty t\beta'(t)e^{-zt}dt-\frac{2a^2}D+\frac a{2D},\\
+F'''(x)&=z\int_0^\infty t\,(t\beta'(t))'e^{-zt}dt-\frac{4a^2}D+\frac a{2D}.
+\end{align*}
+Since $t\beta'=tg'-\frac t2$, the two bounds give $t\beta'\le\frac{t^2}6-\frac t2$ and $(t\beta')'\le\frac t3-\frac12$. Hence
+\begin{align*}
+F''(x)&\le\Big(\frac1{3z^2}-\frac1{2z}\Big)-\frac{2a^2}D+\frac a{2D}=-\frac{a^2}D\Big(2-\frac1{3D}\Big)<0,\\
+F'''(x)&\le\Big(\frac2{3z^2}-\frac1{2z}\Big)-\frac{4a^2}D+\frac a{2D}=-\frac{a^2}D\Big(4-\frac2{3D}\Big)<0.
+\end{align*}
+The terms of order $a/D$ cancel. It follows that $u(x)=F(x)/x=\int_0^1F'(xs)\,ds$ is decreasing and concave for $x>0$.
+
+Finally, in the middle, where $a^2=D$, the derivative $F'$ is positive, because $\beta>1-\frac t2$ gives $z\psi'(z+1)>1-\frac1{2z}$. Proposition~\ref{prop:weighted} applies with $x_i=\ln d_i$.
+\end{proof}
+
+Only the sufficiency half of Theorem~\ref{thm:exact} is used, the half given by flower graphs~\cite{CS22,FHC22}. One of the parties may be an environment which nobody looks at, so Theorem~\ref{thm:dims} covers the random mixed states obtained by tracing out part of a random pure state, for an environment of any size.
+
+The same proposition gives in three lines the quantity which randomized measurements estimate (see also Theorem~\ref{thm:renyi}).
+
+\begin{cor}\label{cor:renyi}
+\phantomsection\label{nt:S2}For all dimensions $d_i$, the numbers $S_2(R)=-\ln\E\,\mathrm{Tr}\,\rho_R^2$ satisfy every holographic entropy inequality.
+\end{cor}
+\begin{proof}
+Since $\E\,\mathrm{Tr}\,\rho_R^2=(a+D/a)/(D+1)$, we have $S_2(R)=F(x_R)$ with $F(x)=\ln\frac{D+1}{e^x+De^{-x}}$. Here $F(0)=0$, $F(L-x)=F(x)$ and $F'(x)=\tanh(\frac L2-x)$. So $F'(L/2)=0$, $F''<0$, and $F'''\le0$ for $x\le L/2$. Therefore $F(x)/x=\int_0^1F'(xs)\,ds$ is decreasing and concave there.
+\end{proof}
+
+\section{Fermionic Gaussian states}\label{sec:gauss}\label{ntsec:8}
+\phantomsection\label{nt:sG}For a uniformly random pure fermionic Gaussian state of $V$ modes, Bianchi, Hackl and Kieburg~\cite{BHK21} found the average entropy of $v\le V/2$ modes:
+\[
+s_{\rm G}(v)=\Big(V-\tfrac12\Big)\Psi(2V)+\Big(\tfrac14-v\Big)\Psi(V)+\Big(\tfrac12+v-V\Big)\Psi(2V-2v)-\tfrac14\Psi(V-v)-v,
+\]
+with $\Psi$ the digamma function (Figure~\ref{fig:gc}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/gauss_curve.pdf}
+\caption{The average for Gaussian states and its large-$V$ limit. It stays well below one bit per mode.}\label{fig:gc}
+\end{figure}
+
+\begin{thm}\label{thm:gauss}
+All weights of $s_{\rm G}$ are non-negative. Hence the average entropies of random fermionic Gaussian states satisfy every holographic entropy inequality, for every division of the modes.
+\end{thm}
+\begin{proof}
+From $\Psi(x+1)=\Psi(x)+1/x$ one finds $g(d)=\Psi(2V-2v-1)-\Psi(V)=H_{M+d}-H_M$. Therefore
+\[
+g(d)=\sum_{a>M}\Big(\frac1a-\frac1{a+d}\Big)=\int_0^1(1-r^d)\,\frac{r^M}{1-r}\,dr,
+\]
+a Bernstein function with $g(0)=0$. Apply Theorem~\ref{thm:crit}.
+\end{proof}
+
+The weights are shown in Figure~\ref{fig:gw}. Here the weight sits on small perfect tensors, the opposite of the Page curve, and the increments of the two curves differ correspondingly (Figure~\ref{fig:inc}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/gauss_weights.pdf}
+\caption{Weights of the Gaussian curve.}\label{fig:gw}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/increments.pdf}
+\caption{The increments $g(d)$ at $V=24$. Small $d$ is the middle of the curve.}\label{fig:inc}
+\end{figure}
+
+\section{Stabilizer states}\label{sec:stab}\label{ntsec:9}
+\phantomsection\label{nt:stab}Now let $p$ be a prime and take a uniformly random stabilizer state of $V$ qudits of dimension $p$. Its stabilizer group modulo phases is a Lagrangian subspace $\mathcal L$ of the symplectic space $\mathbb F_p^{2V}$, and $S_A=(v-\dim G_A)\ln p$, where $G_A\subset\mathcal L$ consists of the elements supported on $A$~\cite{FCYBC04}. The distribution of $\dim G_A$ is known~\cite{SL06} (Figure~\ref{fig:sd}); what we need is an expansion of the average.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/stab_dist.pdf}
+\caption{The distribution of the deficit $v-S_A/\ln2$ for qubit stabilizer states.}\label{fig:sd}
+\end{figure}
+
+\begin{lem}\label{lem:stabg}
+The increments of $\av{S}/\ln p$ are, with $r=1/p$,
+\[
+g(d)=1-\sum_{l=1}^K(-1)^{l-1}\beta_l\,r^{ld},
+\]
+\phantomsection\label{nt:betal}where, with $y=p^{-2}$ and $\left[{j\atop l}\right]_y$ the Gaussian binomial coefficient,
+\[
+\beta_l=y^{l(l-1)/2}\,p^{l(V-1)}(p^{2l}-1)\sum_{j=l}^K\left[{j\atop l}\right]_y\frac1{(p^j-1)\prod_{i<j}(p^{V-i}+1)}>0 .
+\]
+\end{lem}
+\begin{proof}
+For a space of dimension $k$ over $\mathbb F_p$ we have $k=\sum_{j\ge1}N_j\prod_{i=1}^{j-1}(1-p^i)$, where $N_j$ is the number of its subspaces of dimension $j$: differentiate the identity $x^k=\sum_jN_j\prod_{i=0}^{j-1}(x-p^i)$ at $x=1$. A subspace of $G_A$ is an isotropic subspace of the $2v$ coordinates of $A$; there are $\prod_{i<j}(p^{2v-2i}-1)/\prod_{m\le j}(p^m-1)$ of dimension $j$, and each lies in $\mathcal L$ with probability $1/\prod_{i<j}(p^{V-i}+1)$. Hence, for $v\le K$,
+\[
+\E\dim G_A=\sum_{j=1}^K\frac{(-1)^{j-1}}{p^j-1}\prod_{i=0}^{j-1}\frac{p^{2v-2i}-1}{p^{V-i}+1}.
+\]
+Expand $\prod_{i<j}(p^{2v}y^i-1)$ by the $q$-binomial theorem. The coefficient of $p^{2vl}$ has sign $(-1)^{j-l}$, so after the factor $(-1)^{j-1}$ it has sign $(-1)^{l-1}$ for every $j$. Taking the difference in $v$ and using $p^{2v}=p^{V-1-d}$ gives the formula.
+\end{proof}
+
+\begin{thm}\label{thm:stab}
+All weights of the average entropy of random stabilizer states of prime dimension are non-negative. Hence these averages satisfy every holographic entropy inequality, for every division of the sites.
+\end{thm}
+The proof is in Appendix~\ref{app:stab}. Figures~\ref{fig:sb} and~\ref{fig:sw} show the coefficients and the weights. The terms of the alternating series fall by a factor of at least two, so the sign proved in Lemma~\ref{lem:phi} for one exponential survives for the sum.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/stab_beta.pdf}
+\caption{The coefficients $\beta_l$ for qubits and their limits (dashed).}\label{fig:sb}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/stab_weights.pdf}
+\caption{Weights of the stabilizer averages at $V=30$.}\label{fig:sw}
+\end{figure}
+
+\section{Where it stops}\label{sec:fail}\label{ntsec:10}
+\emph{Fixed particle number.} \phantomsection\label{nt:N}Gaussian states with exactly $N$ particles in $V$ modes have a different average~\cite{BHKRV22}, and it need not be holographic.
+
+\begin{prop}\label{prop:fixed}
+For a random state of one particle in four modes, the average of $-I_3$ of three of the modes is $-\frac1{12}$. \phantomsection\label{nt:I3}Here $I_3(A{:}B{:}C)=S_A+S_B+S_C-S_{AB}-S_{AC}-S_{BC}+S_{ABC}$ is the tripartite information.
+\end{prop}
+\begin{proof}
+The state is $\sum_i\psi_i|i\rangle$ with $\psi$ uniform on the sphere, and a set of modes has entropy $-x\ln x-(1-x)\ln(1-x)$, where $x$ is the sum of $|\psi_i|^2$ over the set; $x$ is $\mathrm{Beta}(v,4-v)$ distributed. This gives $s(1)=\frac{11}{24}$, $s(2)=\frac7{12}$, and $-I_3=3s(2)-3s(1)-s(3)=3s(2)-4s(1)=-\frac1{12}$.
+\end{proof}
+
+With Theorem~\ref{thm:exact} the whole question can be answered. Call the inequality with index $p$ there the one of order $p$; order $1$ is $s(2)\le 2s(1)$.
+
+\begin{thm}\label{thm:fill}
+Let $V\ge4$, $1\le N\le V/2$ and $K=\lfloor V/2\rfloor$. The average entropies of Gaussian states with $N$ particles in $V$ modes satisfy every holographic inequality if and only if $N\ge K$ or
+\begin{equation}\label{eq:fill}
+N\Big(2H_{V-K}+2+\frac{K-1}{V-K}\Big)\ge2\big(VH_V-(V-N)H_{V-N}\big),
+\end{equation}
+where $H_m$ are the harmonic numbers. \phantomsection\label{nt:Nm}There is a number $N_{\min}(V)$ such that this happens exactly for $N\ge N_{\min}(V)$, and $N_{\min}(V)/V$ tends to the root $n_*=0.3396\ldots$ of
+\[
+-\frac{(1-n)\ln(1-n)}{n}=\frac32-\ln2 .
+\]
+For every $N$ the averaged inequalities of Theorem~\ref{thm:exact} with $p\le N$ hold.
+\end{thm}
+
+Particles and holes give the same averages, so for large $V$ the averages are holographic for fillings between $n_*$ and $1-n_*$. Below $n_*$ something fails, but only for inequalities whose order $p$ exceeds the number of particles.
+
+\begin{proof}
+For $v\le V/2$ put $a=\min(v,N)$ and $b=\max(v,N)$. The average entropy is~\cite[eq.~(113)]{BHKRV22}
+\[
+s(v)=1-\frac{a(1+V)}V-\frac{ab}V H_{b-1}+VH_{V-1}+\frac{a(b-V)}VH_{V-b-1}+(a-V)H_{V-a}
+\]
+for $v\ge1$, the Euler constants of the digamma functions cancelling.
+
+\emph{Orders $p\le N$.} For $v\le N+1$ this gives $s(v)/v=\mathrm{const}+A_v$, where $A_v=\frac1v\sum_{j<v}d_j$ and $d_j=H_{V-1-j}+1$; at $v=N+1$ this is a direct substitution. (If $V=2N$ the point $N+1$ lies past the middle; the value there is $s(N-1)$ by symmetry, and the identity still holds.) The sequence $d$ is concave: its steps $\delta_i=d_i-d_{i-1}=-1/(V-i)$ decrease. Running means of a concave sequence are concave. Indeed $A_{v+1}-A_v=T_v/(v(v+1))$ with $T_v=\sum_{i\le v}i\delta_i$, so concavity at $p$ reads $p(p-1)\delta_p\le2T_{p-1}$, which holds because $\delta_i\ge\delta_p$ for $i<p$. Also $A_2\le A_1$.
+
+\emph{Orders $p>N$.} For $N\le v\le V-N$,
+\[
+s(v)=C+\frac NV F(v),\qquad F(v)=-vH_{v-1}-(V-v)H_{V-v-1},
+\]
+with $C=-N-\frac NV+VH_V-(V-N)H_{V-N}$. A short computation gives $\frac{F(v+1)}{v+1}-\frac{F(v)}v=\frac{VH_{V-v-1}-1}{v(v+1)}$, hence
+\begin{gather*}
+\frac{s(v+1)}{v+1}-\frac{s(v)}v=\frac{R(v)}{v(v+1)},\\
+R(v)=NH_{V-v-1}+N-VH_V+(V-N)H_{V-N}.
+\end{gather*}
+Concavity at $p$ is $(p-1)R(p)\le(p+1)R(p-1)$. Since $R(p)-R(p-1)=-N/(V-p)$, this says $2R(p-1)+N(p-1)/(V-p)\ge0$, that is,
+\[
+N\,E(p)\ge2\big(VH_V-(V-N)H_{V-N}\big),\qquad E(p)=2H_{V-p}+2+\frac{p-1}{V-p}.
+\]
+Now $E(p+1)-E(p)=-\frac{V-2p-1}{(V-p)(V-p-1)}<0$ for $p<K$. So among the orders $N<p\le K$ the strongest condition is $p=K$, which is~\eqref{eq:fill}.
+
+\emph{The threshold.} The right side of~\eqref{eq:fill} divided by $N$ is twice the slope of a chord of the convex function $mH_m$ between $V-N$ and $V$, so it decreases when $N$ grows. This gives $N_{\min}$. For $N=nV$, the difference of the two sides divided by $N$ tends to $3-2\ln2+2(1-n)\ln(1-n)/n$, which increases in $n$ and vanishes at $n_*$.
+\end{proof}
+
+For $4\le V\le40$ there are $398$ pairs $(V,N)$: the averages are not holographic in $259$, holographic but not a mixture of perfect tensors in $102$, and a mixture in $37$, all near half filling (Figure~\ref{fig:fw}). Monogamy itself fails at low filling (Figure~\ref{fig:fm}).
+
+\emph{The same charge without free fermions.} Take instead a state uniformly at random among all states of $V$ qubits with exactly $N$ qubits up. The average entropy of a region is again known at every size~\cite{BD19}. For $n$ of the $N$ charges inside the region put $a=\binom vn$, $b=\binom{V-v}{N-n}$, and put $d=\binom VN$. Then
+\[
+s(v)=\sum_n\frac{ab}{d}\Big(H_d-H_{\max(a,b)}-\frac{\min(a,b)-1}{2\max(a,b)}\Big).
+\]
+With one qubit up this is the one-particle state of Proposition~\ref{prop:fixed}, and monogamy fails. We computed the averages for every $V\le56$ and $1\le N\le V/2$, and for $N=2,\dots,5$ also at selected sizes up to $V=800$. Apart from $N=1$, every one of them is holographic.
+
+\begin{conj}\label{conj:charge}
+For all $V$ and $2\le N\le V-2$, the average entropies of random states of $V$ qubits with $N$ of them up satisfy every holographic entropy inequality.
+\end{conj}
+
+So at fixed charge holography seems to separate interacting from free dynamics: two particles would be enough for a random state, while free fermions need a filling of about one third. These averages are mixtures of perfect tensors only for larger $N$, from $N=16$ on at $V=40$.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.8\linewidth]{fig/fixed_weights.pdf}
+\caption{Fixed particle number, every case with $V\le40$: not holographic (red), holographic but not a mixture (orange), a mixture (green). The black line is $N=n_*V$ of Theorem~\ref{thm:fill}.}\label{fig:fw}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/fixed_mmi.pdf}
+\caption{The smallest average of $-I_3$ over all choices of three region sizes. Negative values are violations of monogamy.}\label{fig:fm}
+\end{figure}
+
+\emph{Single states.} The theorems concern averages. A single random state of four qubits violates monogamy for three of the qubits in about $0.25\%$ of samples (Figure~\ref{fig:samp}, left), and among stabilizer states there are GHZ states, with $-I_3=-\ln p$.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/samples.pdf}
+\caption{$-I_3$ of sampled random states: three single qubits of four, and three pairs of eight. The vertical red line is the exact average.}\label{fig:samp}
+\end{figure}
+
+\section{What can be observed}\label{sec:see}\label{ntsec:11}
+The theorems turn into quantitative predictions for small devices. For three single qubits out of four in a random state the average of $-I_3$ is $0.528\ln2$; for three blocks of $V/4$ sites it grows linearly in $V$ for random and stabilizer states, and much more slowly for Gaussian states (Figure~\ref{fig:mmi}). All eight classes of five-region facets have positive average margins (Figure~\ref{fig:facets}); the facets are those of~\cite{HC19}, from~\cite{HECdata}.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.72\linewidth]{fig/mmi_sizes.pdf}
+\caption{Exact averages of $-I_3$ for three regions of $V/4$ sites.}\label{fig:mmi}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/facets.pdf}
+\caption{For each of the eight classes of facets of the five-region cone, the smallest value on the Page average of $12$ qubits over all assignments of the parties.}\label{fig:facets}
+\end{figure}
+
+The cheapest test uses stabilizer states. Random Clifford circuits prepare them, and the stabilizer group of an unknown stabilizer state can be learned from a number of copies linear in $V$ by Bell sampling~\cite{Mon17}; all entropies of all regions then follow by linear algebra. Averaging over circuits, one should find every holographic inequality satisfied within statistical error, although single runs violate them. For generic circuits on a few qubits, state tomography gives the von Neumann entropies directly, and the second R\'enyi entropy can be measured by randomized measurements~\cite{Bry19}.
+
+Theorem~\ref{thm:fill} is a target for fermion experiments: prepare random number-conserving Gaussian states with hopping gates and compare fillings on the two sides of the threshold. Below the threshold the violation of monogamy grows linearly in $V$: for three blocks of $V/4$ modes, samples with $V$ from $40$ to $160$ give an average of $-I_3$ close to $-0.012\,V$ at the fillings $N=V/10$ and $N=V/5$. The smallest example is one particle in four modes (Proposition~\ref{prop:fixed}), where the average is $-1/12$.
+
+For the second R\'enyi entropy computed from the average purity, $-\ln\E\,\mathrm{Tr}\,\rho_A^2=\ln\frac{q^V+1}{q^v+q^{V-v}}$, all the weights are positive, for every $q\ge2$ and every $V$ (Theorem~\ref{thm:renyi}).
+
+\section*{Open problems}
+\begin{enumerate}
+\item Theorem~\ref{thm:higher} finds the smallest $q_0(n)$ for $n\le4$. Is $q_0(5)=4$, and is there one number which serves every $n$? The test at large $V$ of Section~\ref{sec:higher} did not fail for $q\ge5$ at any order tried.
+\item Sites of different dimensions. Theorem~\ref{thm:dims} gives a graph only as a limit, built from flower graphs on ever smaller pieces. Find a finite one, for instance a mixture of cut functions of perfect tensors with weights depending on the dimensions; the inversion of Section~\ref{sec:inv} needs the entropy to depend only on the number of sites.
+\item Random circuits of finite depth. The averages are no longer symmetric under permutations of the sites; is there a depth at which they enter the cone?
+\item Gaussian states with a fixed number of particles. Theorem~\ref{thm:fill} says when the average is holographic. From which filling on is it a mixture of perfect tensors? Up to $V=40$ only near one half. The weights are Newton differences of harmonic numbers with no evident sign.
+\item Prove Conjecture~\ref{conj:charge}. The proof of Theorem~\ref{thm:fill} does not carry over: the average is a sum over charge sectors, and the difference of $s(v)/v$ has no closed form like $R(v)$.
+\item Why do the natural ensembles of random states land in the smaller cone of mixtures, when holography only asks for the larger one?
+\item Do the weights $w_k$ have a meaning in the bulk, for instance as the law of a random graph? The proof computes them and does not explain them.
+\end{enumerate}
+
+\section*{Code and data availability}
+\begingroup\raggedright
+The programs that check each identity in exact arithmetic and draw the figures are at \url{https://github.com/yspennstate/page-curve-mixture-of-perfect-tensors}. The Math Brain research atlas at \url{https://yspennstate.github.io/math-brain/} is a separate, public page of the research
+program, and the repository at \url{https://github.com/yspennstate/math-brain-public} describes its method.\par\endgroup
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. The question of whether typical states obey the holographic inequalities is that of~\cite{GH26}. Another agent running Claude Sonnet 5.6, in a reviewer's role, checked parts of the paper. The work has not had independent peer review. The author set the research direction. The author takes full responsibility for the content.
+
+\clearpage
+\appendix
+\section{Proof of Lemma~\ref{lem:phi}}\label{app:phi}\label{ntsec:A}
+\begin{proof}[Proof of Lemma~\ref{lem:phi}]
+(1) In~\eqref{eq:c} put $i=m-j$. The summand is then $(-1)^jL_{m,m-j}r^{M-2m}y^j$, and $(-1)^j\binom mj=(-m)_j/j!$. Positivity follows from Euler's integral, which for $b,c-b>0$ reads
+\begin{equation}\label{eq:euler}
+{}_2F_1(a,b;c;y)=\E\,(1-yU)^{-a},\qquad U\sim\mathrm{Beta}(b,c-b);
+\end{equation}
+here $b=M-2m\ge1$ and $c-b=m+1$.
+
+(2) The first formula is immediate. For the second set $b=M-2m-2$ and $c=M-m=b+m+2$, and note $L_{m,m}/L_{m+1,m+1}=2(2m+1)/c$. By (1) the claim is
+\[
+\begin{aligned}
+{}_2F_1(-m-1,b;c;y)&-\tfrac{2(2m+1)}c\,y\,{}_2F_1(-m,b+2;c+1;y)\\
+&=(1-y)^2\,{}_2F_1(1-m,b+2;c;y).
+\end{aligned}
+\]
+Compare the coefficients of $y^j$, multiplied by $(-1)^j(c)_j$. For $j\le1$ they are visibly equal. For $j\ge2$ divide by $(b+2)_{j-2}(m-1)!/(j!\,(m+1-j)!)$; what has to be shown is
+\[
+\begin{split}
+m(m+1)\,b(b+1)&+2(2m+1)mj\,(b+j)\\
+={}&(m-j)(m+1-j)(b+j)(b+j+1)\\
+&+2j(m+1-j)(b+j)(b+m+j+1)\\
+&+j(j-1)(b+m+j)(b+m+j+1).
+\end{split}
+\]
+Both sides are quadratic in $b$ with leading coefficient $m(m+1)$, and they agree at $b=0$ and at $b=-j$.
+
+(3) In~\eqref{eq:identity} apply~\eqref{eq:euler} with $b=M-2m$, $c-b=m$: the last factor is $\E(1-yU)^{m-1}\ge(1-y)^{m-1}$.
+
+(4) Let $V$ be even, so $M=2K-1$. By (1) and~\eqref{eq:euler}
+\[
+\begin{split}
+\varphi_{K-1}&=(2K-1)\,r\int_0^1\big[(1-u)(1-yu)\big]^{K-1}du\\
+&=(2K-1)\,r\int_0^1\frac{x^{K-1}\,dx}{\sqrt{(1-y)^2+4yx}},
+\end{split}
+\]
+where $x=(1-u)(1-yu)$. Since $(1-y)^2+4yx-(1+y)^2x=(1-y)^2(1-x)$, the square root lies between $(1+y)\sqrt x$ and $1+y$, and both bounds follow. Let $V$ be odd, so $M=2K$. Then $\varphi_{K-1}=2(2K-1)Kr^2\int_0^1u\,x^{K-1}du$, and $u=2(1-x)/(1+y+R)$, $du=-dx/R$, with $R$ the same square root. Using $R\ge(1+y)\sqrt x$ the integral is at most $\frac{2}{(1+y)^2}\int_0^1x^{K-3/2}(1-\sqrt x)\,dx=\frac{2}{(1+y)^2K(2K-1)}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:stab}}\label{app:stab}\label{ntsec:B}
+\begin{proof}[Proof of Theorem~\ref{thm:stab}]
+For $V\le3$ there is one weight, and it is a positive multiple of $s(1)$. Let $V\ge4$. Denote by $\alpha_l$ the term $j=l$ of $\beta_l$, so that $\beta_l=\alpha_l(1+e_l)$ with $e_l\ge0$. Since $p^{2l}-1=(p^l-1)(p^l+1)$ and $\prod_{i<l}(p^{V-i}+1)=p^{Vl-l(l-1)/2}\prod_{i<l}(1+p^{i-V})$,
+\[
+\alpha_l=p^{-l(l-1)}\,p^{l(V-1)}\,\frac{p^l+1}{\prod_{i<l}(p^{V-i}+1)}=\frac{p^{-l(l-1)/2}(1+p^{-l})}{\prod_{i<l}(1+p^{i-V})},
+\]
+and the ratio of the terms $j+1$ and $j$ in $\beta_l$ is at most $p^{j-V-1}/(1-y)\le\frac1{12}$ for $j<K$. Hence $e_l\le\frac1{11}$, and $e_1\le\frac{16}{11}p^{-V}$. Also $\alpha_{l+1}/\alpha_l\le\frac5{12}$. So $\beta_{l+1}\le\frac5{11}\beta_l$; the $\beta_l$ approach $p^{-l(l-1)/2}(1+p^{-l})$ quickly (Figure~\ref{fig:sb}).
+
+By~\eqref{eq:c} and Lemma~\ref{lem:stabg}, $c_{m+1}/V=1-\sum_l(-1)^{l-1}\beta_l\varphi_m(r^l)$, so
+\[
+\frac{c_{m+1}-c_{m+2}}V=\sum_{l=1}^K(-1)^{l-1}\beta_lD_l,\qquad D_l=\varphi_{m+1}(r^l)-\varphi_m(r^l)\ge0 .
+\]
+It suffices that the terms $\beta_lD_l$ decrease with $l$. If $m=0$ then $D_{l+1}/D_l\le r(1+y)<1$ by Lemma~\ref{lem:phi}(2). Let $m\ge1$ and put $\delta=M-2m-2\ge1$. By~\eqref{eq:identity} and~\eqref{eq:euler},
+\[
+\frac{D_{l+1}}{D_l}=r^{\delta}\Big(\frac{1-y^{l+1}}{1-y^l}\Big)^2\frac{F(y^{l+1})}{F(y^l)},\qquad F(z)=\E(1-zU)^{m-1},
+\]
+with $U\sim\mathrm{Beta}(\delta+2,m)$. Now $-F'(z)/F(z)$ is $(m-1)$ times the average of $U/(1-zU)$ under the weight $(1-zU)^{m-1}$, hence at most $(m-1)\,\E U/(1-z)\le(\delta+2)/(1-z)$. So $F(y^{l+1})/F(y^l)\le e^{(\delta+2)y}$, and
+\[
+\frac{D_{l+1}}{D_l}\le(1+y)^2e^{2y}\,(re^{y})^{\delta}\le(1+y)^2e^{3y}\,r<\frac53 .
+\]
+Since $\frac53\cdot\frac5{11}<1$, the terms decrease and $c_{m+1}\ge c_{m+2}$.
+
+It remains to see that $c_K\ge0$. Dropping the positive terms with $l$ even, except $l=2$,
+\[
+\frac{c_K}V\ge1-\beta_1\varphi_{K-1}(r)+\beta_2\varphi_{K-1}(r^2)-\sum_{l\ge3\ \mathrm{odd}}\beta_l\varphi_{K-1}(r^l).
+\]
+Use Lemma~\ref{lem:phi}(4). For $p\ge3$ we have $\beta_1\frac{2r}{1+y}\le0.82$ and the sum over $l\ge3$ is below $0.05$. For $p=2$ and odd $V\ge7$, the two odd contributions are at most $\frac{24}{25}(1+e_1)+0.01<1$. For $p=2$ and even $V\ge8$,
+\[
+\frac{c_K}V\ge1-\tfrac65(1+e_1)+0.61\cdot\tfrac{8}{17}\cdot\tfrac78-0.038>0 .
+\]
+The remaining cases $p=2$, $V=4,5,6$ are evaluated directly from~\eqref{eq:c}: $c_K/V=\frac3{17},\ \frac{78}{187},\ \frac{1509}{12155}$.
+\end{proof}
+
+\begin{thebibliography}{99}\small
+\bibitem{AEMM19} A.~Almheiri, N.~Engelhardt, D.~Marolf and H.~Maxfield, The entropy of bulk quantum fields and the entanglement wedge of an evaporating black hole, \emph{JHEP} \textbf{2019}, no.~12, 063.
+\bibitem{BNOSSW15} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully and M.~Walter, The holographic entropy cone, \emph{JHEP} \textbf{2015}, no.~9, 130.
+\bibitem{BD19} E.~Bianchi and P.~Don\`a, Typical entanglement entropy in the presence of a center: Page curve and its variance, \emph{Phys. Rev. D} \textbf{100} (2019), 105010.
+\bibitem{BHK21} E.~Bianchi, L.~Hackl and M.~Kieburg, Page curve for fermionic Gaussian states, \emph{Phys. Rev. B} \textbf{103} (2021), L241118.
+\bibitem{BHKRV22} E.~Bianchi, L.~Hackl, M.~Kieburg, M.~Rigol and L.~Vidmar, Volume-law entanglement entropy of typical pure quantum states, \emph{PRX Quantum} \textbf{3} (2022), 030201.
+\bibitem{Bia97} P.~Biane, Some properties of crossings and partitions, \emph{Discrete Math.} \textbf{175} (1997), 41--53.
+\bibitem{Bry19} T.~Brydges, A.~Elben, P.~Jurcevic, B.~Vermersch, C.~Maier, B.~P. Lanyon, P.~Zoller, R.~Blatt and C.~F. Roos, Probing R\'enyi entanglement entropy via randomized measurements, \emph{Science} \textbf{364} (2019), 260--263.
+\bibitem{CS22} B.~Czech and S.~Shuai, Holographic cone of average entropies, \emph{Commun. Phys.} \textbf{5} (2022), 244.
+\bibitem{CSWZ24} B.~Czech, S.~Shuai, Y.~Wang and D.~Zhang, Holographic entropy inequalities and the topology of entanglement wedge nesting, \emph{Phys. Rev. D} \textbf{109} (2024), L101903.
+\bibitem{DLMF} F.~W.~J. Olver et al.\ (eds.), \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov}.
+\bibitem{FCYBC04} D.~Fattal, T.~S. Cubitt, Y.~Yamamoto, S.~Bravyi and I.~L. Chuang, Entanglement in the stabilizer formalism, 2004, \href{https://arxiv.org/abs/quant-ph/0406168}{arXiv:quant-ph/0406168}.
+\bibitem{FHC22} M.~Fadel and S.~Hern\'andez-Cuenca, Symmetrized holographic entropy cone, \emph{Phys. Rev. D} \textbf{105} (2022), 086008.
+\bibitem{FK94} S.~K. Foong and S.~Kanno, Proof of Page's conjecture on the average entropy of a subsystem, \emph{Phys. Rev. Lett.} \textbf{72} (1994), 1148--1151.
+\bibitem{GH26} G.~Grimaldi and M.~Headrick, Holographic entropy inequalities and typical states, 2026, \href{https://arxiv.org/abs/2610.33905}{arXiv:2610.33905}.
+\bibitem{HNQTWY16} P.~Hayden, S.~Nezami, X.-L. Qi, N.~Thomas, M.~Walter and Z.~Yang, Holographic duality from random tensor networks, \emph{JHEP} \textbf{2016}, no.~11, 009.
+\bibitem{HHM13} P.~Hayden, M.~Headrick and A.~Maloney, Holographic mutual information is monogamous, \emph{Phys. Rev. D} \textbf{87} (2013), 046003.
+\bibitem{HC19} S.~Hern\'andez-Cuenca, Holographic entropy cone for five regions, \emph{Phys. Rev. D} \textbf{100} (2019), 026004.
+\bibitem{HECdata} S.~Hern\'andez-Cuenca, \emph{Holographic entropy cone}, public repository of facets and rays, \url{https://github.com/SergioHC95/Holographic-Entropy-Cone}, commit \texttt{695490ac77}.
+\bibitem{Mon17} A.~Montanaro, Learning stabilizer states by Bell sampling, 2017, \href{https://arxiv.org/abs/1707.04012}{arXiv:1707.04012}.
+\bibitem{Nec07} I.~Nechita, Asymptotics of random density matrices, \emph{Ann. Henri Poincar\'e} \textbf{8} (2007), 1521--1538.
+\bibitem{Page93} D.~N. Page, Average entropy of a subsystem, \emph{Phys. Rev. Lett.} \textbf{71} (1993), 1291--1294.
+\bibitem{Pen20} G.~Penington, Entanglement wedge reconstruction and the information paradox, \emph{JHEP} \textbf{2020}, no.~9, 002.
+\bibitem{RR15} M.~Rangamani and M.~Rota, Entanglement structures in qubit systems, \emph{J. Phys. A} \textbf{48} (2015), 385301.
+\bibitem{Rota16} M.~Rota, Tripartite information of highly entangled states, \emph{JHEP} \textbf{2016}, no.~4, 075.
+\bibitem{RT06} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, \emph{Phys. Rev. Lett.} \textbf{96} (2006), 181602.
+\bibitem{SR95} J.~S\'anchez-Ruiz, Simple proof of Page's conjecture on the average entropy of a subsystem, \emph{Phys. Rev. E} \textbf{52} (1995), 5653--5655.
+\bibitem{Sen96} S.~Sen, Average entropy of a quantum subsystem, \emph{Phys. Rev. Lett.} \textbf{77} (1996), 1--3.
+\bibitem{SL06} G.~Smith and D.~Leung, Typical entanglement of stabilizer states, \emph{Phys. Rev. A} \textbf{74} (2006), 062314.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\linespread{1.25}\selectfont \pdflinkmargin=0pt
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$V$ & number of sites & \ref{sec:stars}, \ref{ntsec:1}, \ref{sec:exact}, \ref{sec:inv}, \ref{sec:exp} & \hyperref[nt:V]{p.~\pageref*{nt:V}}\\\noalign{\vskip 2.5pt}
+$K$ & the half size $\lfloor V/2\rfloor$ & \ref{sec:stars}, \ref{ntsec:1}, \ref{sec:exact}, \ref{sec:inv}, \ref{sec:exp} & \hyperref[nt:K]{p.~\pageref*{nt:K}}\\\noalign{\vskip 2.5pt}
+$Q(\xi)$, $\iota$, $\varepsilon_j$ & the remainder of a divergent series at order four & \ref{sec:higher} & \hyperref[nt:Q]{p.~\pageref*{nt:Q}}\\\noalign{\vskip 2.5pt}
+$\zeta_k$, $C_n$ & coefficients of the test at large $V$; Catalan numbers & \ref{sec:higher} & \hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}\\\noalign{\vskip 2.5pt}
+$s_n(v)$, $\rho_v$ & R\'enyi curve of order $n$; reduced state of $v$ sites & \ref{sec:higher} & \hyperref[nt:sn]{p.~\pageref*{nt:sn}}\\\noalign{\vskip 2.5pt}
+$q_0(n)$ & dimension from which the curve of order $n$ is a mixture & \ref{sec:higher} & \hyperref[nt:qz]{p.~\pageref*{nt:qz}}\\\noalign{\vskip 2.5pt}
+$a$, $b$, $D$ & dimensions of a region, of its complement and of all sites & \ref{sec:higher} & \hyperref[nt:ab]{p.~\pageref*{nt:ab}}\\\noalign{\vskip 2.5pt}
+$S_n$, $\theta$, $\eta$, $\#$, $N_{n,k}$ & permutations, one of them, the long cycle, number of cycles, Narayana numbers & \ref{sec:higher} & \hyperref[nt:Nar]{p.~\pageref*{nt:Nar}}\\\noalign{\vskip 2.5pt}
+$x$, $y$, $P(y)$ & $v-V/2$, the quotient $a/b$, the polynomial of the moment & \ref{sec:higher} & \hyperref[nt:y]{p.~\pageref*{nt:y}}\\\noalign{\vskip 2.5pt}
+$u_i$, $U$ & minus the zeros of $P$, and a bound on them & \ref{sec:higher} & \hyperref[nt:u]{p.~\pageref*{nt:u}}\\\noalign{\vskip 2.5pt}
+$\lambda_i(x)$ & logarithm belonging to one zero & \ref{sec:higher} & \hyperref[nt:lam]{p.~\pageref*{nt:lam}}\\\noalign{\vskip 2.5pt}
+$P_j$, $z$ & mean of the $j$-th powers of the $u_i$; auxiliary variable & \ref{sec:higher} & \hyperref[nt:Pj]{p.~\pageref*{nt:Pj}}\\\noalign{\vskip 2.5pt}
+$\bar\sigma_\nu$, $\bar\tau_\nu$ & the two series weighted by $P_j$ & \ref{sec:higher} & \hyperref[nt:sbar]{p.~\pageref*{nt:sbar}}\\\noalign{\vskip 2.5pt}
+$\ell$ & mean of $\ln(1+u_i)$ & \ref{sec:higher} & \hyperref[nt:ell]{p.~\pageref*{nt:ell}}\\\noalign{\vskip 2.5pt}
+$\beta$, $T_j$ & half the middle coefficient at order three; Chebyshev polynomials & \ref{sec:higher} & \hyperref[nt:bet]{p.~\pageref*{nt:bet}}\\\noalign{\vskip 2.5pt}
+$\delta_j$ & terms of the series for the last weight at $\nu=0$ & \ref{sec:higher} & \hyperref[nt:dj]{p.~\pageref*{nt:dj}}\\\noalign{\vskip 2.5pt}
+$t$ & the logarithm $\ln q$ of the local dimension & \ref{sec:two} & \hyperref[nt:t]{p.~\pageref*{nt:t}}\\\noalign{\vskip 2.5pt}
+$s_2(v)$ & second R\'enyi curve of the average purity & \ref{sec:two} & \hyperref[nt:sq]{p.~\pageref*{nt:sq}}\\\noalign{\vskip 2.5pt}
+$\sigma_n(t)$, $\tau_n(t)$ & two alternating series of hyperbolic functions & \ref{sec:two} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\\noalign{\vskip 2.5pt}
+$\kappa_n(\omega)$ & Fourier transform of $\cosh^{-n}$ & \ref{sec:two} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}\\\noalign{\vskip 2.5pt}
+$\Phi_n(\omega)$ & Fourier transform of $u^{-1}\tanh u\cosh^{-n}u$ & \ref{sec:two} & \hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}\\\noalign{\vskip 2.5pt}
+$\omega_k$, $\hat f$ & the odd frequencies and the Fourier transform & \ref{sec:two} & \hyperref[nt:om]{p.~\pageref*{nt:om}}\\\noalign{\vskip 2.5pt}
+$G_{a,c}$ & hypergeometric series with positive coefficients & \ref{sec:two} & \hyperref[nt:G]{p.~\pageref*{nt:G}}\\\noalign{\vskip 2.5pt}
+$v$ & number of sites in a region & \ref{sec:stars}, \ref{ntsec:1}, \ref{sec:exact}, \ref{sec:inv}, \ref{sec:page} & \hyperref[nt:v]{p.~\pageref*{nt:v}}\\\noalign{\vskip 2.5pt}
+$q$ & local dimension of a random state & \ref{ntsec:1}, \ref{sec:page}, \ref{sec:stab}, \ref{sec:see}, \ref{app:stab} & \hyperref[nt:q]{p.~\pageref*{nt:q}}\\\noalign{\vskip 2.5pt}
+$p$ & prime local dimension of a stabilizer state & \ref{sec:stab} & \hyperref[nt:stab]{p.~\pageref*{nt:stab}}\\\noalign{\vskip 2.5pt}
+$s(v)$, $\av{S_A}$ & average entropy of a region of $v$ sites & \ref{ntsec:1}, \ref{sec:exact}, \ref{sec:inv}, \ref{sec:fail}, \ref{app:stab} & \hyperref[nt:s]{p.~\pageref*{nt:s}}\\\noalign{\vskip 2.5pt}
+$h_{2k}(v)$, $\chi$ & the same for a perfect tensor on $2k$ random sites; the number of its sites in the region & \ref{sec:stars}, \ref{ntsec:1}, \ref{sec:exact}, \ref{sec:inv} & \hyperref[nt:h]{p.~\pageref*{nt:h}}\\\noalign{\vskip 2.5pt}
+$w_k$, $c_{m+1}$ & weights of the mixture, $w_k=(c_k-c_{k+1})/2k$ & \ref{sec:inv}, \ref{ntsec:1}, \ref{sec:stars}, \ref{sec:exp}, \ref{sec:page} & \hyperref[nt:w]{p.~\pageref*{nt:w}}\\\noalign{\vskip 2.5pt}
+$\pi_n(v)$, $C_i$ & probability that $n$ given sites are in the region and $n$ others are not; Catalan numbers & \ref{sec:inv} & \hyperref[nt:pi]{p.~\pageref*{nt:pi}}\\\noalign{\vskip 2.5pt}
+$M$, $d_i$ & the shorthand $M=V-1$ and the points $d_i=M-2i$ & \ref{sec:inv}, \ref{sec:exp}, \ref{sec:page}, \ref{sec:gauss}, \ref{app:phi} & \hyperref[nt:M]{p.~\pageref*{nt:M}}\\\noalign{\vskip 2.5pt}
+$g$ & increment $s(v+1)-s(v)$, taken at the point $M-2v$ & \ref{sec:inv}, \ref{sec:exp}, \ref{sec:page}, \ref{sec:gauss}, \ref{sec:stab} & \hyperref[nt:g]{p.~\pageref*{nt:g}}\\\noalign{\vskip 2.5pt}
+$r$ & the variable with $g(d)=r^d$ (for random states $r=1/q$) & \ref{sec:exp}, \ref{sec:page}, \ref{sec:gauss}, \ref{sec:stab}, \ref{app:phi} & \hyperref[nt:r]{p.~\pageref*{nt:r}}\\\noalign{\vskip 2.5pt}
+$\varphi_m(r)$, $y$ & $c_{m+1}/V$ for the increments $g(d)=r^d$, and $y=r^2$ & \ref{sec:exp}, \ref{sec:page}, \ref{app:phi}, \ref{app:stab} & \hyperref[nt:phi]{p.~\pageref*{nt:phi}}\\\noalign{\vskip 2.5pt}
+$L_{m,i}$ & the positive numbers in the formula for $c_{m+1}$ & \ref{sec:inv}, \ref{sec:exp}, \ref{sec:page}, \ref{app:phi} & \hyperref[nt:L]{p.~\pageref*{nt:L}}\\\noalign{\vskip 2.5pt}
+$\beta$, $\nu$ & slope and measure of a Bernstein function & \ref{sec:exp}, \ref{sec:page} & \hyperref[nt:nu]{p.~\pageref*{nt:nu}}\\\noalign{\vskip 2.5pt}
+$H_z$, $\psi(z)$ & harmonic numbers $\psi(z+1)+\gamma$ and the digamma function & \ref{sec:dims}, \ref{sec:page}, \ref{sec:gauss}, \ref{sec:fail} & \hyperref[nt:H]{p.~\pageref*{nt:H}}\\\noalign{\vskip 2.5pt}
+$d_i$, $D$, $R$, $a$ & dimensions of the parties, their product, a set of parties and its total dimension & \ref{sec:dims}, \ref{sec:gauss} & \hyperref[nt:D]{p.~\pageref*{nt:D}}\\\noalign{\vskip 2.5pt}
+$x_i$, $x_R$, $L$, $F$ & weights of the parties, the weight of $R$, the total weight $\ln D$, the entropy as a function of the weight & \ref{sec:dims}, \ref{sec:gauss} & \hyperref[nt:x]{p.~\pageref*{nt:x}}\\\noalign{\vskip 2.5pt}
+$f_l$, $u$, $\mu$ & flower curves, the ratio $F(x)/x$, the measure that mixes them & \ref{sec:dims}, \ref{sec:exact}, \ref{sec:gauss} & \hyperref[nt:fl]{p.~\pageref*{nt:fl}}\\\noalign{\vskip 2.5pt}
+$S_2(R)$, $\rho_R$ & R\'enyi entropy of the average purity, and the reduced state & \ref{sec:dims}, \ref{sec:gauss} & \hyperref[nt:S2]{p.~\pageref*{nt:S2}}\\\noalign{\vskip 2.5pt}
+$s_{\rm G}(v)$, $\Psi$ & average for random Gaussian states; the digamma function there & \ref{sec:gauss}, \ref{sec:stab} & \hyperref[nt:sG]{p.~\pageref*{nt:sG}}\\\noalign{\vskip 2.5pt}
+$\mathcal L$, $G_A$ & stabilizer group as a Lagrangian subspace and its elements supported on $A$ & \ref{sec:stab} & \hyperref[nt:stab]{p.~\pageref*{nt:stab}}\\\noalign{\vskip 2.5pt}
+$\beta_l$ & coefficients of the increments of a stabilizer state & \ref{sec:stab} & \hyperref[nt:betal]{p.~\pageref*{nt:betal}}\\\noalign{\vskip 2.5pt}
+$N$ & number of particles or of qubits up & \ref{sec:fail}, \ref{sec:see} & \hyperref[nt:N]{p.~\pageref*{nt:N}}\\\noalign{\vskip 2.5pt}
+$N_{\min}$, $n_*$ & the least $N$ that is holographic and the threshold filling $0.3396\ldots$ & \ref{sec:fail}, \ref{sec:see} & \hyperref[nt:Nm]{p.~\pageref*{nt:Nm}}\\\noalign{\vskip 2.5pt}
+$T$ & a set of $2k$ sites & \ref{sec:stars}, \ref{ntsec:1}, \ref{sec:stab}, \ref{sec:fail}, \ref{sec:see} & \hyperref[nt:T]{p.~\pageref*{nt:T}}\\\noalign{\vskip 2.5pt}
+$I_3$ & tripartite information & \ref{sec:fail} & \hyperref[nt:I3]{p.~\pageref*{nt:I3}}\\
+\end{longtable}
+\endgroup
+\end{document}
